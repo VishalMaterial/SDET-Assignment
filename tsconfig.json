@@ -7,7 +7,11 @@
     "esModuleInterop": true,
     "skipLibCheck": true,
     "types": ["node", "@playwright/test"],
-    "noEmit": true
+    "noEmit": true,
+    "baseUrl": ".",
+    "paths": {
+    "@utils/*": ["src/*"]
+    }
   },
   "include": [
     "src/**/*.ts",

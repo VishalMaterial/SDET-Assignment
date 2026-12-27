@@ -1,5 +1,5 @@
 import { test, expect } from "@playwright/test";
-import { calculateCartSubtotal } from "../../src/utils.js";
+import { calculateCartSubtotal } from "@utils/utils.js";
 
 // Positive test cases
 
