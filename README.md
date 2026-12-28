@@ -101,9 +101,11 @@ sdet-assignment/
 │   ├── users.ts
 │   ├── products.ts
 │   └── api/
-│       └── products.json
+│       ├── products.json
+│       └── schemas.json
 │
 ├── api_config.py
+├── api_test_helpers.py
 ├── conftest.py
 ├── requirements-api.txt
 ├── pytest.ini
@@ -185,7 +187,16 @@ TEST_USER_EMAIL=your-demo-email
 TEST_USER_PASSWORD=your-demo-password
 ```
 
-Replace the placeholder values with the credentials provided for the demo application.
+For API tests, also configure the DummyJSON demo account and API settings:
+
+```env
+DUMMYJSON_BASE_URL=https://dummyjson.com
+DUMMYJSON_USERNAME=your-dummyjson-username
+DUMMYJSON_PASSWORD=your-dummyjson-password
+DUMMYJSON_TIMEOUT=15
+```
+
+Replace the placeholders with the credentials for the relevant demo application. The API tests load these values from `.env` or the shell environment and fail with a clear message if the DummyJSON username or password is missing.
 
 **Note:** The `.env` file is excluded from Git using `.gitignore`. Never commit actual credentials.
 
