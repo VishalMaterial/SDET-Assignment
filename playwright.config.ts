@@ -21,6 +21,7 @@ export default defineConfig({
 
   use: {
     baseURL: "https://www.way2automation.com/MediShopWebApp/",
+    headless: true,
     trace: "on-first-retry"
   }
 });

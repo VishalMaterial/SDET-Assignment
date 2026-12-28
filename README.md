@@ -85,7 +85,7 @@ unit-testing/
 Clone the repository:
 
 ```bash
-git clone https://github.com/VishalMaterial/unit-testing.git
+git clone https://github.com/VishalMaterial/sdet-assignment.git
 ```
 
 Navigate into the project:
@@ -146,7 +146,7 @@ npx playwright test
 Generate the unit test coverage report:
 
 ```bash
-npm run coverage
+npm run test:coverage
 ```
 
 Run functional or all Playwright tests to generate the HTML report.

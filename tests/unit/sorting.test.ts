@@ -1,5 +1,5 @@
 import { test, expect } from "@playwright/test";
-import { sortProductsByPrice } from "@utils/utils.js";
+import { sortProductsByPrice } from "../../src/utils.js";
 
 const products = [
   { name: "Laptop", price: 50000 },

@@ -1,5 +1,5 @@
 import { test, expect } from "@playwright/test";
-import { isValidEmail } from "@utils/utils.js";
+import { isValidEmail } from "../../src/utils.js";
 
 // Positive test cases
 

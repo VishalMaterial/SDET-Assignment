@@ -21,12 +21,10 @@ test.describe("Shopping Cart", () => {
     const productsPage = new ProductsPage(page);
     const cartPage = new CartPage(page);
 
-    await productsPage.addProductToCart(products.singleProduct.id);
+    const productId = await productsPage.addFirstProductToCart();
     await cartPage.openCart();
 
-    await expect(
-      cartPage.getLineTotal(products.singleProduct.id)
-    ).toBeVisible();
+    await expect(cartPage.getLineTotal(productId)).toBeVisible();
 
     await expect(cartPage.subtotal).toBeVisible();
   });
@@ -34,19 +32,22 @@ test.describe("Shopping Cart", () => {
   test("should update product quantity and subtotal", async ({ page }) => {
     const productsPage = new ProductsPage(page);
     const cartPage = new CartPage(page);
+    const unitPrice = await productsPage.getFirstProductPrice();
 
-    await productsPage.addProductToCart(products.singleProduct.id);
-    await productsPage.addProductToCart(products.singleProduct.id);
+    const productId = await productsPage.addFirstProductToCart();
+    expect(await productsPage.addFirstProductToCart()).toBe(productId);
 
     await cartPage.openCart();
 
-    await expect(cartPage.subtotal).not.toHaveText("$0.00");
+    await expect(cartPage.subtotal).toHaveText(`$${(unitPrice * 2).toFixed(2)}`);
 
     const initialSubtotal = Number(
         (await cartPage.subtotal.innerText()).replace(/[^0-9.]/g, "")
     );
 
-    await cartPage.decreaseQuantity(products.singleProduct.id);
+    await cartPage.decreaseQuantity(productId);
+
+    await expect(cartPage.subtotal).toHaveText(`$${unitPrice.toFixed(2)}`);
 
     await expect.poll(async () => {
         return Number(
@@ -54,7 +55,9 @@ test.describe("Shopping Cart", () => {
         );
     }).toBeLessThan(initialSubtotal);
 
-    await cartPage.increaseQuantity(products.singleProduct.id);
+    await cartPage.increaseQuantity(productId);
+
+    await expect(cartPage.subtotal).toHaveText(`$${(unitPrice * 2).toFixed(2)}`);
 
     await expect.poll(async () => {
         return Number(
@@ -67,17 +70,13 @@ test.describe("Shopping Cart", () => {
     const productsPage = new ProductsPage(page);
     const cartPage = new CartPage(page);
 
-    await productsPage.addProductToCart(products.singleProduct.id);
+    const productId = await productsPage.addFirstProductToCart();
     await cartPage.openCart();
 
-    await expect(
-      cartPage.getLineTotal(products.singleProduct.id)
-    ).toBeVisible();
+    await expect(cartPage.getLineTotal(productId)).toBeVisible();
 
-    await cartPage.removeProduct(products.singleProduct.id);
+    await cartPage.removeProduct(productId);
 
-    await expect(
-      cartPage.getLineTotal(products.singleProduct.id)
-    ).toBeHidden();
+    await expect(cartPage.getLineTotal(productId)).toBeHidden();
   });
 });

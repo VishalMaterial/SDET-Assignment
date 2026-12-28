@@ -13,6 +13,16 @@ test.describe("Login and Logout", () => {
     await expect(loginPage.accountMenuButton).toBeVisible();
   });
 
+  test("should reject invalid credentials", async ({ page }) => {
+    const loginPage = new LoginPage(page);
+
+    await loginPage.goto();
+    await loginPage.login("invalid.user@example.com", "incorrect-password");
+
+    await expect(loginPage.emailInput).toBeVisible();
+    await expect(loginPage.accountMenuButton).toBeHidden();
+  });
+
   test("should logout successfully", async ({ page }) => {
     const loginPage = new LoginPage(page);
     const user = getValidUser();

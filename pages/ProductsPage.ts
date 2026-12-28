@@ -23,7 +23,46 @@ export class ProductsPage {
     await this.page.getByTestId(`add_to_cart_${productId}`).click();
   }
 
+  async addFirstProductToCart(): Promise<string> {
+    const addButton = this.page
+      .getByTestId("product_grid")
+      .locator(".product-card")
+      .first()
+      .getByTestId(/^add_to_cart_/);
+    const testId = await addButton.getAttribute("data-testid");
+
+    if (!testId) {
+      throw new Error("First product card is missing its add-to-cart test id");
+    }
+
+    await addButton.click();
+    return testId.replace(/^add_to_cart_/, "");
+  }
+
+  async getFirstProductPrice(): Promise<number> {
+    const price = await this.page
+      .getByTestId("product_grid")
+      .locator(".product-card")
+      .first()
+      .getAttribute("data-price");
+
+    if (price === null) {
+      throw new Error("First product card is missing its data-price");
+    }
+
+    return Number(price);
+  }
+
   async openHome() {
     await this.page.getByTestId("nav_home").click();
+  }
+
+  async getVisibleProductPricesInOrder(): Promise<number[]> {
+    return this.page
+      .getByTestId("product_grid")
+      .locator("[data-price]")
+      .evaluateAll(elements =>
+        elements.map(element => Number(element.getAttribute("data-price")))
+      );
   }
 }

@@ -30,8 +30,6 @@ export class CartPage {
   }
 
   getLineTotal(productId: string): Locator {
-  return this.page.getByTestId(`cart_line_total_${productId}`);
-} {
     return this.page.getByTestId(`cart_line_total_${productId}`);
   }
 

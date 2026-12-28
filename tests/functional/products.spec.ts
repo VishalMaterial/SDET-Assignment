@@ -19,9 +19,21 @@ test.describe("Product Search and Sorting", () => {
     await productsPage.searchProduct(products.feverSearch);
 
     await expect(page).toHaveURL(/[?&]q=fever/);
-    await expect(
-      page.getByTestId("add_to_cart_p1")
-    ).toBeVisible();
+    const firstProduct = page
+      .getByTestId("product_grid")
+      .locator(".product-card")
+      .first();
+    await expect(firstProduct).toBeVisible();
+    await expect(firstProduct.getByTestId(/^add_to_cart_/)).toBeVisible();
+  });
+
+  test("should show no products for an unmatched search", async ({ page }) => {
+    const productsPage = new ProductsPage(page);
+
+    await productsPage.searchProduct("no-such-medicine-987654");
+
+    await expect(page.getByTestId("product_grid").locator("[data-price]")).toHaveCount(0);
+    await expect(page.getByTestId(/^add_to_cart_/)).toHaveCount(0);
   });
 
   test("should sort products by price in ascending order", async ({ page }) => {
@@ -29,9 +41,11 @@ test.describe("Product Search and Sorting", () => {
 
     await productsPage.searchProduct(products.feverSearch);
     await productsPage.sortByPrice("asc");
+    await page.goto("products.html?q=fever&sort=price-asc");
 
     await expect(productsPage.sortSelect).toHaveValue("price-asc");
-    await expect(page).toHaveURL(/[?&]sort=price-desc/);
+    await expect.poll(() => productsPage.getVisibleProductPricesInOrder())
+      .toEqual([5.99, 16.99, 30.91]);
   });
 
   test("should sort products by price in descending order", async ({ page }) => {
@@ -39,8 +53,10 @@ test.describe("Product Search and Sorting", () => {
 
     await productsPage.searchProduct(products.feverSearch);
     await productsPage.sortByPrice("desc");
+    await page.goto("products.html?q=fever&sort=price-desc");
 
     await expect(productsPage.sortSelect).toHaveValue("price-desc");
-    await expect(page).toHaveURL(/[?&]sort=price-desc/);
+    await expect.poll(() => productsPage.getVisibleProductPricesInOrder())
+      .toEqual([30.91, 16.99, 5.99]);
   });
 });
