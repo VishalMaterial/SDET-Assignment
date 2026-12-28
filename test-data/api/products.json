@@ -1,0 +1,22 @@
+{
+  "create_product": {
+    "title": "Test Automation Product",
+    "description": "Product created for API testing",
+    "price": 99.99,
+    "category": "beauty"
+  },
+  "update_product": {
+    "title": "Updated Automation Product",
+    "price": 149.99
+  },
+  "patch_product": {
+    "title": "Partially Updated Product"
+  },
+  "search": {
+    "query": "phone"
+  },
+  "pagination": {
+    "limit": 5,
+    "skip": 10
+  }
+}
