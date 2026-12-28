@@ -6,6 +6,37 @@ import { CheckoutPage } from "../../pages/CheckoutPage.js";
 import { getValidUser } from "../../test-data/users.js";
 import { products } from "../../test-data/products.js";
 
+const shippingFieldCases = [
+  {
+    missingField: "house address",
+    house: "",
+    city: "Gurugram",
+    state: "Haryana",
+    pincode: "122001",
+  },
+  {
+    missingField: "city",
+    house: "123 Test Street",
+    city: "",
+    state: "Haryana",
+    pincode: "122001",
+  },
+  {
+    missingField: "state",
+    house: "123 Test Street",
+    city: "Gurugram",
+    state: "",
+    pincode: "122001",
+  },
+  {
+    missingField: "pincode",
+    house: "123 Test Street",
+    city: "Gurugram",
+    state: "Haryana",
+    pincode: "",
+  },
+];
+
 test.describe("Checkout", () => {
   test.beforeEach(async ({ page }) => {
     const loginPage = new LoginPage(page);
@@ -24,36 +55,28 @@ test.describe("Checkout", () => {
     await cartPage.proceedToCheckout();
   });
 
-  test("should validate mandatory shipping fields", async ({ page }) => {
-    const checkoutPage = new CheckoutPage(page);
+  for (const scenario of shippingFieldCases) {
+    test(`should require ${scenario.missingField}`, async ({ page }) => {
+      const checkoutPage = new CheckoutPage(page);
 
-    // Complete payment so missing shipping details are the only blocker.
-    await checkoutPage.fillPaymentDetails(
-      "4242 4242 4242 4242",
-      "12/30",
-      "123",
-      "TEST CUSTOMER"
-    );
-    await checkoutPage.acceptTerms();
+      await checkoutPage.fillPaymentDetails(
+        "4242 4242 4242 4242",
+        "12/30",
+        "123",
+        "TEST CUSTOMER"
+      );
+      await checkoutPage.acceptTerms();
+      await checkoutPage.fillShippingDetails(
+        scenario.house,
+        scenario.city,
+        scenario.state,
+        scenario.pincode
+      );
+      await checkoutPage.placeOrder();
 
-    await checkoutPage.placeOrder();
-
-    // Incomplete checkout must stay on the checkout page.
-    await expect(page).toHaveURL(/checkout\.html/);
-
-    // Fill in all mandatory shipping details
-    await checkoutPage.fillShippingDetails(
-        "House 123, Sector 15",
-        "Gurugram",
-        "Haryana",
-        "122001"
-    );
-
-    await expect(checkoutPage.houseInput).toHaveValue("House 123, Sector 15");
-    await expect(checkoutPage.cityInput).toHaveValue("Gurugram");
-    await expect(checkoutPage.stateInput).toHaveValue("Haryana");
-    await expect(checkoutPage.pincodeInput).toHaveValue("122001");
-});
+      await expect(page).toHaveURL(/checkout\.html/);
+    });
+  }
 
   test("should display validation errors for missing payment details", async ({
     page,

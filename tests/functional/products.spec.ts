@@ -36,25 +36,31 @@ test.describe("Product Search and Sorting", () => {
     await expect(page.getByTestId(/^add_to_cart_/)).toHaveCount(0);
   });
 
-  test("should sort products by price in ascending order", async ({ page }) => {
+  test("should load products sorted by price ascending", async ({ page }) => {
     const productsPage = new ProductsPage(page);
 
     await productsPage.searchProduct(products.feverSearch);
     await productsPage.sortByPrice("asc");
+    await expect(productsPage.sortSelect).toHaveValue("price-asc");
+
     await page.goto("products.html?q=fever&sort=price-asc");
 
+    await expect(page).toHaveURL(/[?&]sort=price-asc/);
     await expect(productsPage.sortSelect).toHaveValue("price-asc");
     await expect.poll(() => productsPage.getVisibleProductPricesInOrder())
       .toEqual([5.99, 16.99, 30.91]);
   });
 
-  test("should sort products by price in descending order", async ({ page }) => {
+  test("should load products sorted by price descending", async ({ page }) => {
     const productsPage = new ProductsPage(page);
 
     await productsPage.searchProduct(products.feverSearch);
     await productsPage.sortByPrice("desc");
+    await expect(productsPage.sortSelect).toHaveValue("price-desc");
+
     await page.goto("products.html?q=fever&sort=price-desc");
 
+    await expect(page).toHaveURL(/[?&]sort=price-desc/);
     await expect(productsPage.sortSelect).toHaveValue("price-desc");
     await expect.poll(() => productsPage.getVisibleProductPricesInOrder())
       .toEqual([30.91, 16.99, 5.99]);
