@@ -1,78 +1,98 @@
-# Unit Testing – TypeScript/Playwright Assignment
+# MediShop – Playwright & TypeScript Testing
+
+Automated testing project for the MediShop web application using **TypeScript** and **Playwright Test**.
 
 ## Project Overview
 
-This project implements unit testing using TypeScript and Playwright Test for the MediShop application assignment.
+This project covers two testing areas:
 
-## Technology Stack
+### Part A – Unit Testing
+- Cart subtotal calculation for single and multiple products.
+- Empty cart subtotal.
+- Zero and negative quantity validation.
+- Product price sorting (ascending and descending).
+- Email validation with valid and invalid inputs.
+- Discount price calculation.
+- Positive, negative, and boundary test cases.
+- Unit test coverage report.
+
+### Part B – Functional Testing
+- Login with valid and invalid credentials.
+- Logout functionality.
+- Product search.
+- Product price sorting.
+- Add products to cart.
+- Update product quantities.
+- Cart subtotal verification.
+- Remove products from cart.
+- Checkout mandatory-field validation.
+- Checkout and order confirmation.
+
+## Tech Stack
 
 - TypeScript
 - Playwright Test
 - Node.js
-- c8 (Code Coverage)
+- dotenv
+- c8 (unit test coverage)
 
 ## Project Structure
 
 ```text
-playwright-assignment/
+unit-testing/
+├── pages/
+│   ├── LoginPage.ts
+│   ├── ProductsPage.ts
+│   ├── CartPage.ts
+│   └── CheckoutPage.ts
 │
 ├── src/
 │   └── utils.ts
 │
 ├── tests/
-│   └── unit/
-│       ├── cart.test.ts
-│       ├── sorting.test.ts
-│       ├── validation.test.ts
-│       └── discount.test.ts
+│   ├── unit/
+│   │   ├── cart.test.ts
+│   │   ├── sorting.test.ts
+│   │   ├── validation.test.ts
+│   │   └── discount.test.ts
+│   │
+│   └── functional/
+│       ├── login.spec.ts
+│       ├── products.spec.ts
+│       ├── cart.spec.ts
+│       └── checkout.spec.ts
 │
-├── coverage/
-├── playwright-report/
+├── test-data/
+│   ├── users.ts
+│   └── products.ts
+│
+├── .env.example
+├── .gitignore
 ├── package.json
 ├── playwright.config.ts
 ├── tsconfig.json
-├── .gitignore
 └── README.md
 ```
 
-## Implemented Functions
+## Prerequisites
 
-The following independent TypeScript functions have been implemented:
-
-1. **Cart Subtotal Calculation**
-   - Single product subtotal
-   - Multiple product subtotal
-   - Empty cart
-   - Zero and negative quantities
-
-2. **Product Price Sorting**
-   - Ascending order
-   - Descending order
-   - Equal prices
-   - Empty product list
-
-3. **Email Validation**
-   - Valid email addresses
-   - Invalid email addresses
-   - Email addresses with subdomains
-
-4. **Discount Calculation**
-   - Applying discounts
-   - Zero discount
-   - Maximum discount
-   - Invalid discount values
-
-## Setup Instructions
-
-### Prerequisites
-
-- Node.js
+- Node.js (LTS recommended)
 - npm
 - Visual Studio Code (recommended)
 
-### Installation
+## Installation
 
-Clone the repository or download the project.
+Clone the repository:
+
+```bash
+git clone https://github.com/VishalMaterial/unit-testing.git
+```
+
+Navigate into the project:
+
+```bash
+cd sdet-assignment
+```
 
 Install dependencies:
 
@@ -80,62 +100,63 @@ Install dependencies:
 npm install
 ```
 
-Install Playwright browsers if required:
+Install Playwright browsers:
 
 ```bash
 npx playwright install
 ```
 
-## Execution Instructions
+## Environment Configuration
 
-### Run TypeScript validation
+Create a `.env` file in the project root.
+
+Add your demo application credentials:
+
+```env
+TEST_USER_EMAIL=your-demo-email
+TEST_USER_PASSWORD=your-demo-password
+```
+
+Replace the placeholder values with the credentials provided for the demo application.
+
+**Note:** The `.env` file is excluded from Git using `.gitignore`. Never commit actual credentials.
+
+## Running Tests
+
+### Part A – Unit Tests
 
 ```bash
-npm run typecheck
+npx playwright test tests/unit
 ```
 
-### Run all unit tests
+### Part B – Functional Tests
 
 ```bash
-npm test
+npx playwright test tests/functional
 ```
 
-### Generate unit test coverage report
+### Run All Tests
 
 ```bash
-npm run test:coverage
+npx playwright test
 ```
 
-## Reports
+## Test Reports
 
-**Playwright HTML Report**
+Generate the unit test coverage report:
 
-Generated in:
-
-```text
-playwright-report/
+```bash
+npm run coverage
 ```
 
-Open the report:
+Run functional or all Playwright tests to generate the HTML report.
+
+Open the Playwright HTML report:
 
 ```bash
 npx playwright show-report
 ```
 
-**Code Coverage Report**
+## Application Under Test
 
-Generated in:
-
-```text
-coverage/
-```
-
-Open `coverage/index.html` in a browser to view the coverage summary.
-
-## Test Coverage Approach
-
-Positive, negative and boundary test cases are included to validate the implemented functions.
-
-## Scope
-
-This section currently covers Part A – Unit Testing.
+[MediShop Web Application](https://www.way2automation.com/MediShopWebApp/login.html?loggedOut=1)
